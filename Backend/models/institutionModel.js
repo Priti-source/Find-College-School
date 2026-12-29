@@ -32,6 +32,7 @@ const institutionSchema = new mongoose.Schema(
         notes: { type: String, trim: true },
       },
     ],
+    isActive: { type: Boolean, default: true },
     photos: [
       {
         url: { type: String, required: true, trim: true },
@@ -63,7 +64,7 @@ function escapeRegex(value) {
 }
 
 export async function searchInstitutions({ query, state, city, type, course, limit, offset }) {
-  const filter = {};
+  const filter = { isActive: { $ne: false } };
 
   if (query) {
     const searchRegex = new RegExp(escapeRegex(query), "i");
@@ -94,11 +95,21 @@ export async function searchInstitutions({ query, state, city, type, course, lim
 
 export async function getInstitutionById(id) {
   if (!mongoose.isValidObjectId(id)) return null;
-  return Institution.findById(id).lean();
+  return Institution.findOne({ _id: id, isActive: { $ne: false } }).lean();
+}
+
+export async function deactivateInstitution(id) {
+  if (!mongoose.isValidObjectId(id)) return null;
+  return Institution.findOneAndUpdate(
+    { _id: id, isActive: { $ne: false } },
+    { $set: { isActive: false } },
+    { new: true },
+  ).lean();
 }
 
 export async function getLocations() {
   const locations = await Institution.aggregate([
+    { $match: { isActive: { $ne: false } } },
     { $group: { _id: "$state", cities: { $addToSet: "$city" } } },
     { $sort: { _id: 1 } },
   ]);

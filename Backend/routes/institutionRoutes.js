@@ -1,6 +1,7 @@
 import express from "express";
 import {
   createInstitution,
+  deleteInstitution,
   getInstitution,
   getLocations,
   listInstitutions,
@@ -22,6 +23,7 @@ const router = express.Router();
 
 router.get("/locations", getLocations);
 router.post("/", authenticate, requireAdmin, createInstitution);
+router.delete("/:id", authenticate, requireAdmin, deleteInstitution);
 router.get("/", listInstitutions);
 router.get("/:id/overview", getOverview);
 router.get("/:id/fees", getFees);

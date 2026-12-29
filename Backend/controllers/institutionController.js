@@ -1,5 +1,6 @@
 import {
   createInstitution as saveInstitution,
+  deactivateInstitution as hideInstitution,
   getInstitutionById,
   getLocations as findLocations,
   searchInstitutions,
@@ -81,5 +82,19 @@ export async function createInstitution(req, res) {
     }
     console.error("Institution creation failed:", error.message);
     return res.status(500).json({ error: "Unable to create institution right now." });
+  }
+}
+
+export async function deleteInstitution(req, res) {
+  try {
+    const institution = await hideInstitution(req.params.id);
+    if (!institution) {
+      return res.status(404).json({ error: "Institution not found or already removed." });
+    }
+
+    return res.json({ message: "Institution removed from the public directory." });
+  } catch (error) {
+    console.error("Institution removal failed:", error.message);
+    return res.status(500).json({ error: "Unable to remove institution right now." });
   }
 }
