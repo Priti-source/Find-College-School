@@ -34,6 +34,7 @@ export const api = {
   login: (body) => request("/auth/login", { method: "POST", body: JSON.stringify(body) }),
   register: (body) => request("/auth/register", { method: "POST", body: JSON.stringify(body) }),
   createInstitution: (body, token) => request("/institutions", { method: "POST", token, body: JSON.stringify(body) }),
+  updateInstitution: (id, body, token) => request(`/institutions/${id}`, { method: "PUT", token, body: JSON.stringify(body) }),
   deleteInstitution: (id, token) => request(`/institutions/${id}`, { method: "DELETE", token }),
 };
 

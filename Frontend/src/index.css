@@ -12,3 +12,5 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--coral);outline-offs
 .pay-button:disabled{opacity:.65;cursor:wait}
 .pay-link{color:var(--forest);font-size:10px;font-weight:700;white-space:nowrap}
 .payment-notice{margin:0 0 15px;padding:12px 14px;background:var(--mint);color:var(--forest);font-size:12px}
+.admin-listing-actions,.admin-form-actions{display:flex;align-items:center;gap:8px}
+.admin-edit{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;color:var(--forest);padding:8px 10px;font-size:10px;font-weight:700;cursor:pointer}
