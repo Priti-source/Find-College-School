@@ -33,6 +33,7 @@ export const api = {
   paymentStatus: (sessionId, token) => request(`/payments/${encodeURIComponent(sessionId)}`, { token }),
   login: (body) => request("/auth/login", { method: "POST", body: JSON.stringify(body) }),
   register: (body) => request("/auth/register", { method: "POST", body: JSON.stringify(body) }),
+  createInstitution: (body, token) => request("/institutions", { method: "POST", token, body: JSON.stringify(body) }),
 };
 
 export const fallbackCampus = "https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1200&q=85";

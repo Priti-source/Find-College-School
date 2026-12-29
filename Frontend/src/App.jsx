@@ -6,6 +6,7 @@ import HomePage from "./components/HomePage.jsx";
 import InstitutionListPage from "./components/InstitutionListPage.jsx";
 import InstitutionPage from "./components/InstitutionPage.jsx";
 import ProfilePage from "./components/ProfilePage.jsx";
+import AdminDashboard from "./components/AdminDashboard.jsx";
 import "./App.css";
 
 function readUser() {
@@ -45,6 +46,7 @@ export default function App() {
             <Route path="/colleges" element={<InstitutionListPage type="college" />} />
             <Route path="/institutions/:id" element={<InstitutionPage token={token} user={user} />} />
             <Route path="/profile" element={<ProfilePage user={user} onAuthenticated={signIn} onLogout={signOut} />} />
+            <Route path="/admin" element={user?.role === "admin" ? <AdminDashboard token={token} /> : <Navigate to="/profile" replace />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </main>

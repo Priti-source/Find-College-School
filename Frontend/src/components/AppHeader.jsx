@@ -12,6 +12,7 @@ export default function AppHeader({ user }) {
         <NavLink to="/" end onClick={close}>Discover</NavLink>
         <NavLink to="/schools" onClick={close}>Schools</NavLink>
         <NavLink to="/colleges" onClick={close}>Colleges</NavLink>
+        {user?.role === "admin" && <NavLink to="/admin" onClick={close}>Admin</NavLink>}
       </nav>
       <div className="header-tools">
         <Link to="/profile" className="profile-nav"><span className="avatar"><UserRound size={15} /></span>{user?.fullName?.split(" ")[0] || "Your profile"}</Link>
