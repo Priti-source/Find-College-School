@@ -1,0 +1,14 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap');
+
+:root{font-family:'DM Sans',sans-serif;color:#31292c;background:#fbf8f6;font-synthesis:none;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;--forest:#482a38;--ink:#31292c;--muted:#786e72;--line:#e8dfdc;--paper:#fff;--mint:#f4e7e2;--lime:#f0c967;--coral:#df7058;--display:'DM Serif Display',Georgia,serif}
+*{box-sizing:border-box}
+html{min-width:320px;scroll-behavior:smooth}
+body{margin:0;min-width:320px;min-height:100vh}
+button,input,select,textarea{font:inherit}
+button:focus-visible,a:focus-visible{outline:2px solid var(--coral);outline-offset:3px}
+::selection{background:var(--lime);color:var(--forest)}
+
+.pay-button{border:0;background:var(--forest);color:#fff;font-size:10px;font-weight:700;padding:8px 10px;white-space:nowrap;cursor:pointer}
+.pay-button:disabled{opacity:.65;cursor:wait}
+.pay-link{color:var(--forest);font-size:10px;font-weight:700;white-space:nowrap}
+.payment-notice{margin:0 0 15px;padding:12px 14px;background:var(--mint);color:var(--forest);font-size:12px}
