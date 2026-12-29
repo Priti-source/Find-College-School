@@ -15,12 +15,13 @@ import {
   submitApplication,
 } from "../controllers/institutionDetailsController.js";
 import authenticate from "../middleware/authenticate.js";
+import requireAdmin from "../middleware/requireAdmin.js";
 import { createFeeCheckout } from "../controllers/paymentController.js";
 
 const router = express.Router();
 
 router.get("/locations", getLocations);
-router.post("/", createInstitution);
+router.post("/", authenticate, requireAdmin, createInstitution);
 router.get("/", listInstitutions);
 router.get("/:id/overview", getOverview);
 router.get("/:id/fees", getFees);

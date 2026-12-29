@@ -11,7 +11,7 @@ export default async function authenticate(req, res, next) {
 
   try {
     const payload = jwt.verify(token, process.env.JWT_SECRET);
-    const user = await User.findById(payload.sub).select("fullName email");
+    const user = await User.findById(payload.sub).select("fullName email role");
 
     if (!user) {
       return res.status(401).json({ error: "Your session is no longer valid. Sign in again." });
