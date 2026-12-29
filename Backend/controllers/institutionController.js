@@ -4,6 +4,7 @@ import {
   getInstitutionById,
   getLocations as findLocations,
   searchInstitutions,
+  updateInstitutionById,
 } from "../models/institutionModel.js";
 
 export function getHealth(req, res) {
@@ -82,6 +83,47 @@ export async function createInstitution(req, res) {
     }
     console.error("Institution creation failed:", error.message);
     return res.status(500).json({ error: "Unable to create institution right now." });
+  }
+}
+
+export async function updateInstitution(req, res) {
+  const body = req.body ?? {};
+  const name = typeof body.name === "string" ? body.name.trim() : "";
+  const type = typeof body.type === "string" ? body.type.trim().toLowerCase() : "";
+  const city = typeof body.city === "string" ? body.city.trim() : "";
+  const state = typeof body.state === "string" ? body.state.trim() : "";
+
+  if (!name || !city || !state || !["school", "college"].includes(type)) {
+    return res.status(400).json({
+      error: "Name, city, state, and type (school or college) are required.",
+    });
+  }
+
+  const fields = {
+    name,
+    type,
+    city,
+    state,
+    board: body.board,
+    affiliation: body.affiliation,
+    levels: body.levels,
+    courses: body.courses,
+    overview: body.overview,
+    fees: body.fees,
+    photos: body.photos,
+    application: body.application,
+  };
+
+  try {
+    const institution = await updateInstitutionById(req.params.id, fields);
+    if (!institution) return res.status(404).json({ error: "Institution not found." });
+    return res.json({ institution });
+  } catch (error) {
+    if (error.name === "ValidationError" || error.name === "CastError") {
+      return res.status(400).json({ error: error.message });
+    }
+    console.error("Institution update failed:", error.message);
+    return res.status(500).json({ error: "Unable to update institution right now." });
   }
 }
 

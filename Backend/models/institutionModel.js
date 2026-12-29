@@ -59,6 +59,15 @@ export async function createInstitution(fields) {
   return Institution.create(fields);
 }
 
+export async function updateInstitutionById(id, fields) {
+  if (!mongoose.isValidObjectId(id)) return null;
+  return Institution.findOneAndUpdate(
+    { _id: id, isActive: { $ne: false } },
+    { $set: fields },
+    { new: true, runValidators: true },
+  ).lean();
+}
+
 function escapeRegex(value) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }

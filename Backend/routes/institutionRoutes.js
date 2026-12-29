@@ -5,6 +5,7 @@ import {
   getInstitution,
   getLocations,
   listInstitutions,
+  updateInstitution,
 } from "../controllers/institutionController.js";
 import {
   createReview,
@@ -23,6 +24,7 @@ const router = express.Router();
 
 router.get("/locations", getLocations);
 router.post("/", authenticate, requireAdmin, createInstitution);
+router.put("/:id", authenticate, requireAdmin, updateInstitution);
 router.delete("/:id", authenticate, requireAdmin, deleteInstitution);
 router.get("/", listInstitutions);
 router.get("/:id/overview", getOverview);
