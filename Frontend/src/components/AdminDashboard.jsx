@@ -216,7 +216,7 @@ export default function AdminDashboard({ token }) {
         {listLoading ? <p className="muted">Loading institutions…</p> : institutions.length === 0 ? <p className="muted">No institutions have been added yet.</p> : institutions.map((institution) => (
           <article className="admin-listing" key={institution._id}>
             <div><span className="admin-listing-type">{institution.type}</span><strong>{institution.name}</strong><small>{[institution.city, institution.state].filter(Boolean).join(", ")} · {institution.fees?.length || 0} fee records</small></div>
-            <div className="admin-listing-actions"><button type="button" className="admin-edit" onClick={() => editInstitution(institution)}><Pencil size={15} />Edit</button><button type="button" className="admin-delete" disabled={deletingId === institution._id} aria-label={`Remove ${institution.name}`} title={`Remove ${institution.name}`} onClick={() => removeInstitution(institution)}><Trash2 size={16} />{deletingId === institution._id ? "Removing…" : "Remove"}</button></div>
+            <div className="admin-listing-actions"><button type="button" className="admin-edit" onClick={() => editInstitution(institution)}><Pencil size={15} />Edit details</button><button type="button" className="admin-delete" disabled={deletingId === institution._id} aria-label={`Remove ${institution.name}`} title={`Remove ${institution.name}`} onClick={() => removeInstitution(institution)}><Trash2 size={16} />{deletingId === institution._id ? "Removing…" : "Remove"}</button></div>
           </article>
         ))}
       </section>
