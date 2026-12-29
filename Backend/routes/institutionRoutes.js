@@ -23,7 +23,7 @@ import { createFeeCheckout } from "../controllers/paymentController.js";
 const router = express.Router();
 
 router.get("/locations", getLocations);
-router.post("/", authenticate, requireAdmin, createInstitution);
+router.post("/",authenticate,requireAdmin,createInstitution);
 router.put("/:id", authenticate, requireAdmin, updateInstitution);
 router.delete("/:id", authenticate, requireAdmin, deleteInstitution);
 router.get("/", listInstitutions);
